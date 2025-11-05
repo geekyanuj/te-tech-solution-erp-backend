@@ -25,7 +25,7 @@ const createClient = asyncHandler(async (req, res) => {
     const client = await Client.create({
         name, contactPerson, email, phone, billingAddress, shippingAddress, gstNumber, notes
     });
-    res.status(201).json(client);
+    res.status(201).json({message: "Client created successfully", client});
 })
 
 //desc Update a client
@@ -42,7 +42,7 @@ const updateClient = asyncHandler(async (req, res) => {
         req.body,
         { new: true }
     );
-    res.status(200).json(updatedClient);
+    res.status(200).json({message: "Client updated successfully", updatedClient});
 })
 
 

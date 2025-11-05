@@ -3,16 +3,23 @@ const errorHandler = require("./middleware/errorHandler");
 const connectDb = require("./config/dbConfig");
 const dotenv = require("dotenv").config();
 
+// ✅ Connect to MongoDB
+connectDb();
 
-
-connectDb(); // database connection function calling to connect to db
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(express.json()); //this middleware will provide the parser for body, for sending 
-app.use("/api/clients",require("./routes/clientsRoutes"));
-app.use(errorHandler); // errorHandler middleware
+// ✅ Parse JSON bodies
+app.use(express.json());
 
-app.listen(port,()=>{
-    console.log(`Server running on port ${port}`);
+// ✅ Define routes
+app.use("/api/clients", require("./routes/clientsRoutes"));
+app.use("/api/users", require("./routes/userRoutes"));
+
+// ✅ Custom error handler (should come after routes)
+app.use(errorHandler);
+
+// ✅ Start server
+app.listen(port, () => {
+  console.log(`🚀 Server running on port ${port}`);
 });
